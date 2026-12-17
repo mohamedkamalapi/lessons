@@ -123,7 +123,7 @@ let p3=R?'':`<div class="pg">${hd}<table style="font-size:20px;margin:6mm auto;w
 $('#pgst').textContent='';$('#print').innerHTML=p1+p2+p3;setTimeout(()=>window.print(),150)}
 function img(R,T){const r=R||rank(),W=2480,H=3508,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';x.textAlign='right';
 x.fillStyle='#fff';x.fillRect(0,0,W,H);let g=x.createLinearGradient(0,0,W,600);g.addColorStop(0,S.set.color||'#0a3d91');g.addColorStop(1,'#1565d8');x.fillStyle=g;x.fillRect(0,0,W,600);
-x.fillStyle='#fff';x.textAlign='center';x.font='bold 150px Cairo,Tahoma,Arial';x.fillText(R?wn():S.set.mosque,W/2,270);x.font='100px Cairo,Tahoma,Arial';x.fillText(R?WSUB:S.set.course+(S.set.sheikh?' — '+S.set.sheikh:''),W/2,430,W-200);
+x.fillStyle='#fff';x.textAlign='right';x.font='bold 70px Cairo,Tahoma,Arial';x.fillText('فضيلة الشيخ جلال السيد أبو عمار',W-120,150,W-500);x.textAlign='center';x.font='bold 150px Cairo,Tahoma,Arial';x.fillText(R?wn():S.set.mosque,W/2,270);x.font='100px Cairo,Tahoma,Arial';x.fillText(R?WSUB:S.set.course+(S.set.sheikh?' — '+S.set.sheikh:''),W/2,430,W-200);
 const dateLabel=selectedExportDate(),title=T||'🏆 تكريم الأكثر حضوراً وانضباطاً';x.fillStyle='#0a3d91';x.font='bold 100px Cairo,Tahoma,Arial';x.fillText(dateLabel?dateLabel+' • '+title:title,W/2,760,W-200);
 const n=Math.min(r.length,20),top=860,rh=Math.min(130,(H-top-260)/Math.max(n,1)),cl=['#d4a017','#8a97ad','#b4683a'];
 r.slice(0,n).forEach((s,i)=>{const y=top+i*rh;if(i%2==0){x.fillStyle='#eef3fc';x.fillRect(100,y,W-200,rh-6)}
