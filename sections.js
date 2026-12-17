@@ -115,15 +115,15 @@
     { let g = 0, last = null, first = {}; o.rows.forEach((r, i) => { if (last === null || r.c !== last) { g++; last = r.c; first[g] = i } r.g = g; r.dup = r.c > 0 && first[g] !== i; r.lab = g <= 10 ? ORD[g - 1] : 'المركز ' + g; r.tl = r.lab + (r.dup ? ' مكرر' : '') }) }
     const n = o.rows.length, W = 1600, F0 = 'Tahoma,Arial', rh = 124, PER = 15, R = W - 50, WD = o.wird ? 'رفع' : 'حضر', NP = Math.max(1, Math.ceil(n / PER)), imgs = [];
     for (let pg = 0; pg < NP; pg++) {
-      const rows = o.rows.slice(pg * PER, (pg + 1) * PER), first = pg == 0, HH = first ? 300 : 190, PH = first && n ? 540 : 0, H = HH + PH + rows.length * rh + 110;
+      const rows = o.rows.slice(pg * PER, (pg + 1) * PER), first = pg == 0, HH = first ? 356 : 246, PH = first && n ? 540 : 0, H = HH + PH + rows.length * rh + 110;
       const SC = Math.max(1, Math.min(2, Math.sqrt(16e6 / (W * H))));
       const c = document.createElement('canvas'); c.width = Math.round(W * SC); c.height = Math.round(H * SC); const x = c.getContext('2d'); x.scale(SC, SC); x.direction = 'rtl';
       x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
       const g = x.createLinearGradient(0, 0, W, HH); g.addColorStop(0, S.set.color || '#0a3d91'); g.addColorStop(1, '#1565d8'); x.fillStyle = g; x.fillRect(0, 0, W, HH);
-      x.fillStyle = '#fff'; x.textAlign = 'center';
+      x.fillStyle = '#fff'; x.textAlign = 'right'; x.font = 'bold 40px ' + F0; x.fillText('فضيلة الشيخ جلال السيد أبو عمار', W - 60, 64, W - 200); x.textAlign = 'center';
       if (first) {
-        x.font = 'bold 64px ' + F0; x.fillText(o.T, W / 2, 125, W - 120); x.font = '38px ' + F0; x.fillText(o.sub, W / 2, 205, W - 120);
-        if (o.line) { x.font = 'bold 40px ' + F0; x.fillText(o.line, W / 2, 263, W - 120) }
+        x.font = 'bold 64px ' + F0; x.fillText(o.T, W / 2, 185, W - 120); x.font = '38px ' + F0; x.fillText(o.sub, W / 2, 265, W - 120);
+        if (o.line) { x.font = 'bold 40px ' + F0; x.fillText(o.line, W / 2, 323, W - 120) }
         const pb = HH + PH - 30, pw = 480, gp = 30;
         [[0, W / 2, 450], [1, W / 2 + pw + gp, 380], [2, W / 2 - pw - gp, 340]].forEach(p => {
           const r = o.rows[p[0]]; if (!r) return; p[3] = ['#f5b301', '#8d9bb5', '#c77d3a'][p[0]]; p[4] = ['🥇', '🥈', '🥉'][p[0]]; const t = pb - p[2];
@@ -135,8 +135,8 @@
           x.font = 'bold 38px ' + F0; x.fillText(r.p + '%', p[1], t + 305, pw - 40);
         });
       } else {
-        x.font = 'bold 56px ' + F0; x.fillText(o.T, W / 2, 85, W - 120); x.font = '38px ' + F0; x.fillText(o.sub, W / 2, 140, W - 120);
-        x.font = 'bold 34px ' + F0; x.fillText('صفحة ' + (pg + 1) + ' من ' + NP, W / 2, 175);
+        x.font = 'bold 56px ' + F0; x.fillText(o.T, W / 2, 145, W - 120); x.font = '38px ' + F0; x.fillText(o.sub, W / 2, 200, W - 120);
+        x.font = 'bold 34px ' + F0; x.fillText('صفحة ' + (pg + 1) + ' من ' + NP, W / 2, 235);
       }
       const top = HH + PH;
       rows.forEach((r, i) => {
