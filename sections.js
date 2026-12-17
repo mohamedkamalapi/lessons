@@ -115,7 +115,7 @@
     { let g = 0, last = null, first = {}; o.rows.forEach((r, i) => { if (last === null || r.c !== last) { g++; last = r.c; first[g] = i } r.g = g; r.dup = r.c > 0 && first[g] !== i; r.lab = g <= 10 ? ORD[g - 1] : 'المركز ' + g; r.tl = r.lab + (r.dup ? ' مكرر' : '') }) }
     const n = o.rows.length, W = 1600, F0 = 'Tahoma,Arial', rh = 124, PER = 15, R = W - 50, WD = o.wird ? 'رفع' : 'حضر', NP = Math.max(1, Math.ceil(n / PER)), imgs = [];
     for (let pg = 0; pg < NP; pg++) {
-      const rows = o.rows.slice(pg * PER, (pg + 1) * PER), first = pg == 0, HH = first ? 356 : 246, PH = first && n ? 540 : 0, H = HH + PH + rows.length * rh + 110;
+      const rows = o.rows.slice(pg * PER, (pg + 1) * PER), first = pg == 0, HH = first ? 356 : 272, PH = first && n ? 540 : 0, H = HH + PH + rows.length * rh + 110;
       const SC = Math.max(1, Math.min(2, Math.sqrt(16e6 / (W * H))));
       const c = document.createElement('canvas'); c.width = Math.round(W * SC); c.height = Math.round(H * SC); const x = c.getContext('2d'); x.scale(SC, SC); x.direction = 'rtl';
       x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
@@ -136,7 +136,7 @@
         });
       } else {
         x.font = 'bold 56px ' + F0; x.fillText(o.T, W / 2, 145, W - 120); x.font = '38px ' + F0; x.fillText(o.sub, W / 2, 200, W - 120);
-        x.font = 'bold 34px ' + F0; x.fillText('صفحة ' + (pg + 1) + ' من ' + NP, W / 2, 235);
+        x.font = 'bold 34px ' + F0; x.fillText('صفحة ' + (pg + 1) + ' من ' + NP, W / 2, 248);
       }
       const top = HH + PH;
       rows.forEach((r, i) => {
