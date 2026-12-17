@@ -7,6 +7,8 @@ let F={a:'',b:''};let tab='dash',cur=null,q='',db=null;
 // ---------- helpers ----------
 const fd=d=>{try{return new Date(d+'T12:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'})}catch(e){return d}};
 const today=()=>new Date().toISOString().slice(0,10);
+function selectedExportDate(){const d=x=>x?x.replace(/-/g,'/'):'…';if(F.a&&F.a===F.b)return d(F.a);if(F.a||F.b)return d(F.a)+' إلى '+d(F.b);return ''}
+function exportDateLabel(){return selectedExportDate()||new Date().toLocaleDateString('ar-EG-u-nu-latn')}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function fs(){return S.ses.filter(x=>(!F.a||x.date>=F.a)&&(!F.b||x.date<=F.b))}
 function rank(){const ss=fs(),n=ss.length||1;return S.stu.map(s=>{let c=0,l=0;ss.forEach(x=>{const v=(S.att[x.id]||{})[s.id];if(v===true)c++;else if(v)l++});return{...s,c:c+l,l,p:Math.round((c+l*.5)*100/n)}}).sort((a,b)=>b.p-a.p||b.c-a.c||a.name.localeCompare(b.name,'ar'))}
@@ -122,14 +124,14 @@ $('#pgst').textContent='';$('#print').innerHTML=p1+p2+p3;setTimeout(()=>window.p
 function img(R,T){const r=R||rank(),W=2480,H=3508,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';x.textAlign='right';
 x.fillStyle='#fff';x.fillRect(0,0,W,H);let g=x.createLinearGradient(0,0,W,600);g.addColorStop(0,S.set.color||'#0a3d91');g.addColorStop(1,'#1565d8');x.fillStyle=g;x.fillRect(0,0,W,600);
 x.fillStyle='#fff';x.textAlign='center';x.font='bold 150px Cairo,Tahoma,Arial';x.fillText(R?wn():S.set.mosque,W/2,270);x.font='100px Cairo,Tahoma,Arial';x.fillText(R?WSUB:S.set.course+(S.set.sheikh?' — '+S.set.sheikh:''),W/2,430,W-200);
-x.fillStyle='#0a3d91';x.font='bold 100px Cairo,Tahoma,Arial';x.fillText(T||'🏆 تكريم الأكثر حضوراً وانضباطاً',W/2,760,W-200);
+const dateLabel=selectedExportDate(),title=T||'🏆 تكريم الأكثر حضوراً وانضباطاً';x.fillStyle='#0a3d91';x.font='bold 100px Cairo,Tahoma,Arial';x.fillText(dateLabel?dateLabel+' • '+title:title,W/2,760,W-200);
 const n=Math.min(r.length,20),top=860,rh=Math.min(130,(H-top-260)/Math.max(n,1)),cl=['#d4a017','#8a97ad','#b4683a'];
 r.slice(0,n).forEach((s,i)=>{const y=top+i*rh;if(i%2==0){x.fillStyle='#eef3fc';x.fillRect(100,y,W-200,rh-6)}
 x.fillStyle=cl[i]||'#0a3d91';x.beginPath();x.arc(W-190,y+rh/2-3,rh*.38,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=`bold ${rh*.4}px Cairo,Tahoma,Arial`;x.fillText(i+1,W-190,y+rh*.64);
 x.fillStyle='#14213d';x.textAlign='right';x.font=`bold ${rh*.5}px Cairo,Tahoma,Arial`;x.fillText(s.name,W-300,y+rh*.66);
 x.fillStyle='#1e9e5a';x.beginPath();x.roundRect(380,y+rh*.15,360,rh*.65,40);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=`bold ${rh*.4}px Cairo,Tahoma,Arial`;x.fillText(s.c+(R?' / '+WT:' درس'),560,y+rh*.62);
 x.fillStyle='#d92d2d';x.fillText(s.p+'%',250,y+rh*.62)});
-x.fillStyle='#1e9e5a';x.fillRect(0,H-170,W,170);x.fillStyle='#fff';x.font='bold 70px Cairo,Tahoma,Arial';x.fillText(`${R?'عدد الجمع '+WT:'عدد الدروس '+fs().length} • عدد الطلاب ${S.stu.length} • ${new Date().toLocaleDateString('ar-EG-u-nu-latn')}`,W/2,H-60);
+x.fillStyle='#1e9e5a';x.fillRect(0,H-170,W,170);x.fillStyle='#fff';x.font='bold 70px Cairo,Tahoma,Arial';x.fillText(`${R?'عدد الجمع '+WT:'عدد الدروس '+fs().length} • عدد الطلاب ${S.stu.length} • ${exportDateLabel()}`,W/2,H-60);
 $('#ov').innerHTML=`<div class="md"><p>اضغط مطولاً على الصورة لحفظها</p><img src="${c.toDataURL('image/png')}"><br><br><button class="btn l" onclick="$('#ov').innerHTML=''">إغلاق</button></div>`}
 // ---------- settings ----------
 function vSet(){return `<div class="card"><label>اسم المسجد</label><input id="s1" value="${esc(S.set.mosque)}"><br><br><label>اسم الدورة / السلسلة</label><input id="s2" value="${esc(S.set.course)}"><br><br><label>اسم الشيخ (اختياري)</label><input id="s3" value="${esc(S.set.sheikh)}"><br><br><label>اسم نشاط الورد</label><input id="s5" value="${esc(wn())}"><br><br><label>لون الهوية</label><input id="s4" type="color" value="${S.set.color||'#0a3d91'}" style="height:56px"><br><br><label>شعار المسجد (صورة)</label><input type="file" accept="image/*" onchange="lgo(this)"><br><br><button class="btn g" style="width:100%" onclick="ss()">💾 حفظ</button></div>
